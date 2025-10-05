@@ -1,0 +1,54 @@
+{
+  "name": "nasa-app",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@turf/turf": "^7.2.0",
+    "chart.js": "^4.5.0",
+    "leaflet": "^1.9.4",
+    "leaflet-polylinedecorator": "^1.6.0",
+    "react": "^18.2.0",
+    "react-chartjs-2": "^5.3.0",
+    "react-dom": "^18.2.0",
+    "react-leaflet": "^4.2.1",
+    "react-scripts": "5.0.1",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.0",
+    "ajv": "^8.17.1",
+    "ajv-keywords": "^5.1.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.13",
+    "concurrently": "^8.2.2"
+  },
+  "scripts": {
+  "start": "react-scripts start",
+  "alerts": "cd ../alert-server && uvicorn main:app --reload --port 8000",
+  "alerts:dev": "cd ../alert-server && set ALERT_DEV=1 && uvicorn main:app --reload --port 8000",
+  "alerts:win": "powershell -ExecutionPolicy Bypass -File ../alert-server/run-dev.ps1",
+  "dev:full": "concurrently \"npm run alerts:dev\" \"npm run start\"",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+   "dev:win": "powershell -Command \"$env:ALERT_DEV=1; Start-Job { cd ..\\alert-server; ..\\website\\.venv\\Scripts\\python -m uvicorn main:app --reload --port 8000 }; npm start\"",
+  "dev:auto": "node ./scripts/start-with-backend.js",
+    "simplify:municipios": "node ./scripts/simplify-municipios.js --input ./../old/spain_Municipality_level_3.geojson --output ./public/data/municipios.geojson --tolerance 0.005 --highQuality --precision 5",
+    "simplify:municipalities": "node ./scripts/simplify-municipios.js --input ./public/data/municipalities.geojson --output ./public/data/municipios-simplified.geojson --tolerance 0.003 --highQuality --precision 5",
+    "copy:municipalities": "node ./scripts/simplify-municipios.js --input ./../old/spain_Municipality_level_3.geojson --output ./public/data/municipalities.geojson --tolerance 0 --highQuality --precision 6",
+    "diagnose:municipios": "node ./scripts/check-municipios.js"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
